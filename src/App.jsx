@@ -11,6 +11,7 @@ const [title, setTitle] = useState('');
 const [description, setDescription] = useState('');
 const [date, setDate] = useState('');
 const [filter, setFilter] = useState('all');
+  const [search, setSearch] = useState('');
 
 // Salva as tarefas no navegador sempre que houver alteração
 useEffect(() => {
@@ -56,11 +57,17 @@ const completedTasks = tasks.filter(task => task.completed).length;
 const pendingTasks = tasks.length - completedTasks;
 
 const filteredTasks = tasks.filter(task => {
-if (filter === 'pending') return !task.completed;
-if (filter === 'completed') return task.completed;
-return true;
-});
+  const matchesSearch = task.title
+    .toLowerCase()
+    .includes(search.trim().toLowerCase());
 
+  const matchesFilter =
+    filter === 'pending' ? !task.completed :
+    filter === 'completed' ? task.completed :
+    true;
+
+  return matchesSearch && matchesFilter;
+});
 return (
 <div className="app-container">
 <header className="header">
@@ -133,6 +140,16 @@ onChange={event => setDate(event.target.value)}
 </section>
 
 <section className="tasks-section">
+<div className="search-container">
+  <label htmlFor="search">Pesquisar tarefas</label>
+  <input
+    id="search"
+    type="search"
+    placeholder="Digite o nome da tarefa..."
+    value={search}
+    onChange={event => setSearch(event.target.value)}
+  />
+</div>
 <div className="tasks-heading">
 <h2>Minhas tarefas</h2>
 
