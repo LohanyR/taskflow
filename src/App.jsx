@@ -3,7 +3,7 @@ import './App.css';
 
 function App() {
 const [tasks, setTasks] = useState(() => {
-const savedTasks = localStorage.getItem('taskflow-tasks');
+const savedTasks = localStorage.getItem('Gerenciador de Tarefas-tasks');
 return savedTasks ? JSON.parse(savedTasks) : [];
 });
 
@@ -14,7 +14,7 @@ const [filter, setFilter] = useState('all');
 
 // Salva as tarefas no navegador sempre que houver alteração
 useEffect(() => {
-localStorage.setItem('taskflow-tasks', JSON.stringify(tasks));
+localStorage.setItem('Gerenciador de Tarefas-tasks', JSON.stringify(tasks));
 }, [tasks]);
 
 // Cadastra uma nova tarefa
@@ -66,7 +66,7 @@ return (
 <header className="header">
 <div className="logo">
 <span className="logo-icon">✓</span>
-<span>TaskFlow</span>
+<span>Gerenciador de Tarefas</span>
 </div>
 <span className="header-label">Organize sua rotina</span>
 </header>
@@ -209,7 +209,7 @@ Excluir
 </main>
 
 <footer>
-<p>TaskFlow © 2026 — Organização que transforma resultados.</p>
+<p>Gerenciador de Tarefas © 2026 — Organização que transforma resultados.</p>
 </footer>
 </div>
 );
