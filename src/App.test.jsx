@@ -107,4 +107,38 @@ screen.getByText('Minha tarefa')
 ).toBeInTheDocument();
 });
 
+it('deve pesquisar tarefas pelo título', () => {
+  render(<App />);
+
+  const titleInput = screen.getByLabelText('Título da tarefa');
+  const addButton = screen.getByRole('button', {
+    name: /adicionar tarefa/i,
+  });
+
+  // Cadastra a primeira tarefa
+  fireEvent.change(titleInput, {
+    target: { value: 'Estudar React' },
+  });
+  fireEvent.click(addButton);
+
+  // Cadastra a segunda tarefa
+  fireEvent.change(titleInput, {
+    target: { value: 'Estudar JavaScript' },
+  });
+  fireEvent.click(addButton);
+
+  // Pesquisa pelo título
+  const searchInput = screen.getByLabelText('Pesquisar tarefas');
+
+  fireEvent.change(searchInput, {
+    target: { value: 'react' },
+  });
+
+  // Verifica o resultado
+  expect(screen.getByText('Estudar React')).toBeInTheDocument();
+
+  expect(
+    screen.queryByText('Estudar JavaScript')
+  ).not.toBeInTheDocument();
+});
 });
