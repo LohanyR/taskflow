@@ -1,6 +1,6 @@
-# TaskFlow
+# Gerenciador de Tarefas
 
-O **TaskFlow** é uma aplicação web desenvolvida para facilitar o gerenciamento de tarefas. Com ela, o usuário pode cadastrar, concluir, excluir e filtrar tarefas de maneira simples e organizada.
+O **Gerenciador de Tarefas** é uma aplicação web desenvolvida para facilitar o gerenciamento de tarefas. Com ela, o usuário pode cadastrar, concluir, excluir e filtrar tarefas de maneira simples e organizada.
 
 ## Tecnologias utilizadas
 
